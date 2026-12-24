@@ -14,9 +14,11 @@ int main(void){
     while (repitcycle == 't'){
 
         Que q={NULL,NULL};
+        addqueue(5, &q);
+        addqueue(5, &q);
         addqueue(1, &q);
         printque(&q);
-        sortstraightch(&q);
+        sorthoar(&q);
         printque(&q);
         printf("\n");
         printf("Если хотите повторить программу введите t, если завершить f: ");
