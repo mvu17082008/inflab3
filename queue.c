@@ -68,7 +68,13 @@ int addnumend(int num, Elem **head){
         }
     }
 }
-
+void printque(Que *p){
+    Elem *current=p->head;
+    while (current != NULL){
+        printf("%d ", current->inf);
+        current=current->next;
+    }
+}
 
 void printlist(Elem *p){
     while (p != NULL){
