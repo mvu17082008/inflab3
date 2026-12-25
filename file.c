@@ -9,7 +9,7 @@ int readfile(char *filename, Que *original, Que *sorted){
     fgets(line, sizeof(line), file);
     char *p=line;
     char *end;
-    while (*p!='\0' && *p!='\n' && *p!='\t' && *p!=' '){
+    while (*p!='\0' && *p!='\n' && *p!='\t'){
         long num = strtol(p, &end, 10);
         if (num < INT_MIN || num > INT_MAX || p==end){
             fclose(file);
@@ -21,7 +21,7 @@ int readfile(char *filename, Que *original, Que *sorted){
     fgets(line, sizeof(line), file);
     p=line;
     end = 0;
-    while (*p!='\0' && *p!='\n' && *p!='\t' && *p!=' '){
+    while (*p!='\0' && *p!='\n' && *p!='\t'){
         long num = strtol(p, &end, 10);
         if (num < INT_MIN || num > INT_MAX || p == end){
             fclose(file);
@@ -50,7 +50,7 @@ int writequeue(FILE *file, Que *p){//*file - адрес файлового по�
 int savefile(char *filename, Que *original, Que *sorted){
     FILE *file = fopen(filename, "w");
     writequeue(file, original);
-    fprintf(file, Т"\n");
+    fprintf(file, "\n");
     writequeue(file, sorted);
     fclose(file);
     return 1;

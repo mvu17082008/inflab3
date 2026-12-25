@@ -5,38 +5,44 @@
 #include "queue.h"
 #include "sort.h"
 #include "file.h"
+#include <limits.h>
 
-int main(void){
+int main(int argc, char *argv[]){// *argv-массив указателей на символы
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF-8");
     char repitcycle = 't', line[50];
     int consumed;
     while (repitcycle == 't'){
-
-        Que q={NULL,NULL};
-        addqueue(1, &q);
-        addqueue(3, &q);
-        addqueue(5, &q);
-        addqueue(4, &q);
-        Que q1 = {NULL, NULL};
-        Elem *p = q.head;
-        while (p != NULL) {
-            addqueue(p->inf, &q1);
-            p = p->next;
+        if (argc == 3){
+            Que original={NULL, NULL};
+            Que sorted={NULL, NULL};
+            readfile(argv[2], &original, &sorted);
+            printque(&original);
+            printque(&sorted);
+            cleanlist(&original.head);
+            original.end = NULL;
+            cleanlist(&sorted.head);
+            sorted.end = NULL;
         }
-        sortstraight(&q1);
-        savefile("data.txt", &q, &q1);
-        // printque(&q);
-        // sorthoar(&q);
-        // printque(&q);
-        // printf("\n");
-        // Que q1={NULL,NULL};
-        // Que q2={NULL,NULL};
-        // readfile("data.txt", &q1, &q2);
-        // printque(&q1);
-        // printf("\n");
-        // printque(&q2);
+        fgets(line, sizeof(line), stdin);
+        Que ourque={NULL,NULL};
+        char *p=line;
+        char *end;
+        while (*p != '\0' &&  *p!= '\n' && *p!='\t'){
+            long num = strtol(p, &end, 10);
+            if (num > INT_MAX || num < INT_MIN || p==end){
+                printf("Ошибка ввода");
+                break;
+            }
+            addqueue((int)num, &ourque);
+            p=end;
+        }
+        Que oursortedque = {NULL, NULL};
+        Elem *p=ourque;
+        while (p!=NULL){
+            addqueue()
+        }
         repitcycle = ' ';
         printf("Если хотите повторить программу введите t, если завершить f: ");
         while (repitcycle == ' '){
